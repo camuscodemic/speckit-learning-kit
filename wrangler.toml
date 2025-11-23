@@ -1,0 +1,5 @@
+name = "speckit-learning-kit"
+compatibility_date = "2025-11-23"
+
+[assets]
+directory = "."
