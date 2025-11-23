@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spec Kit Interactive Learning Guide</title>
+    <style>
+        :root {
+            --color-bg: #0d1117;
+            --color-surface: #161b22;
+            --color-border: #30363d;
+            --color-text: #c9d1d9;
+            --color-text-muted: #8b949e;
+            --color-primary: #58a6ff;
+            --color-success: #3fb950;
+            --color-warning: #d29922;
+            --color-purple: #bc8cff;
+            --color-pink: #f778ba;
+        }
+
+        [data-theme="light"] {
+            --color-bg: #ffffff;
+            --color-surface: #f6f8fa;
+            --color-border: #d0d7de;
+            --color-text: #24292f;
+            --color-text-muted: #57606a;
+            --color-primary: #0969da;
+            --color-success: #1a7f37;
+            --color-warning: #9a6700;
+            --color-purple: #8250df;
+            --color-pink: #bf3989;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1f6feb 0%, #58a6ff 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(88, 166, 255, 0.3);
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        .theme-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .progress-bar {
+            position: sticky;
+            top: 0;
+            height: 4px;
+            background: var(--color-surface);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-success));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            margin-left: -2rem;
+            margin-right: -2rem;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-primary) var(--color-surface);
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-track {
+            background: var(--color-surface);
+            border-radius: 4px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 4px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-thumb:hover {
+            background: var(--color-success);
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: #fff;
+        }
+
+        .nav-tab.level-2 {
+            background: linear-gradient(135deg, rgba(188, 140, 255, 0.2), rgba(247, 120, 186, 0.2));
+            border-color: var(--color-purple);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab.level-2::before {
+            content: '⚡';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: pulse 2s infinite;
+        }
+
+        .nav-tab.level-2:hover {
+            border-color: var(--color-purple);
+            background: linear-gradient(135deg, rgba(188, 140, 255, 0.3), rgba(247, 120, 186, 0.3));
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .nav-tab.level-2.active {
+            background: linear-gradient(135deg, var(--color-purple), var(--color-pink));
+            border-color: var(--color-purple);
+            color: #fff;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 8px 24px rgba(88, 166, 255, 0.15);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--color-success);
+        }
+
+        .interactive-box {
+            background: rgba(88, 166, 255, 0.1);
+            border: 2px solid var(--color-primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-box:hover {
+            background: rgba(88, 166, 255, 0.2);
+            transform: scale(1.02);
+        }
+
+        .interactive-box.expanded {
+            background: rgba(88, 166, 255, 0.15);
+        }
+
+        .hidden-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .hidden-content.show {
+            max-height: 2000px;
+        }
+
+        .command-box {
+            background: #0d1117;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .command-box code {
+            color: var(--color-success);
+            display: block;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--color-primary);
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            opacity: 1;
+        }
+
+        .copy-btn.copied {
+            background: var(--color-success);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--color-surface);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        th {
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(88, 166, 255, 0.05);
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: rgba(63, 185, 80, 0.1);
+            border-left: 4px solid var(--color-success);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist li:hover {
+            background: rgba(63, 185, 80, 0.2);
+            transform: translateX(5px);
+        }
+
+        .checklist li.checked {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .phase-workflow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .phase-step {
+            flex: 1;
+            min-width: 200px;
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .phase-step:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(88, 166, 255, 0.3);
+        }
+
+        .phase-step.completed {
+            border-color: var(--color-success);
+            background: rgba(63, 185, 80, 0.1);
+        }
+
+        .phase-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            background: var(--color-primary);
+            color: #fff;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .phase-step.completed .phase-number {
+            background: var(--color-success);
+        }
+
+        .emoji-large {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .tip-box {
+            background: rgba(210, 153, 34, 0.1);
+            border-left: 4px solid var(--color-warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .tip-box strong {
+            color: var(--color-warning);
+        }
+
+        .quiz-box {
+            background: rgba(188, 140, 255, 0.1);
+            border: 2px solid var(--color-purple);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--color-purple);
+        }
+
+        .quiz-options {
+            list-style: none;
+        }
+
+        .quiz-options li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-options li:hover {
+            border-color: var(--color-purple);
+            transform: translateX(5px);
+        }
+
+        .quiz-options li.correct {
+            border-color: var(--color-success);
+            background: rgba(63, 185, 80, 0.2);
+        }
+
+        .quiz-options li.wrong {
+            border-color: #f85149;
+            background: rgba(248, 81, 73, 0.2);
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #1f6feb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(88, 166, 255, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 2px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-border);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight {
+            background: rgba(88, 166, 255, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .header p {
+                font-size: 1rem;
+            }
+            .nav-tabs {
+                gap: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+            .nav-tab {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+                flex-shrink: 0;
+            }
+            .phase-workflow {
+                flex-direction: column;
+            }
+            .bottom-nav {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="header">
+        <h1>🌱 Spec Kit Learning Guide</h1>
+        <p>Build high-quality software faster with Spec-Driven Development</p>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="nav-tabs" id="navTabs">
+            <div class="nav-tab active" data-section="overview">📚 Overview</div>
+            <div class="nav-tab" data-section="concepts">💡 Core Concepts</div>
+            <div class="nav-tab" data-section="setup">⚙️ Setup & Install</div>
+            <div class="nav-tab" data-section="workflow">🔄 Workflow Steps</div>
+            <div class="nav-tab" data-section="commands">⌨️ Commands</div>
+            <div class="nav-tab" data-section="quiz">🎯 Knowledge Check</div>
+            <div class="nav-tab level-2" data-section="deepdive">⚔️ Level 2: Deep Dive</div>
+            <div class="nav-tab level-2" data-section="advquiz">💎 Advanced Quiz</div>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="section active" id="overview">
+            <div class="card">
+                <h2>🤔 What is Spec-Driven Development?</h2>
+                <p>Spec-Driven Development <strong class="highlight">flips the script</strong> on traditional software development. Instead of treating specifications as temporary scaffolding, SDD makes them <strong>executable and central</strong> to the entire development process.</p>
+                
+                <div class="interactive-box" onclick="toggleContent('traditional-vs-sdd')">
+                    <h3>📊 Click to compare: Traditional vs Spec-Driven Development</h3>
+                </div>
+                <div id="traditional-vs-sdd" class="hidden-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>❌ Traditional (Vibe Coding)</th>
+                                <th>✅ Spec-Driven Development</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Approach</strong></td>
+                                <td>Code first, specs are afterthought</td>
+                                <td>Specs first, code follows specs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AI Role</strong></td>
+                                <td>Ad-hoc prompting, unpredictable output</td>
+                                <td>Structured execution from specifications</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quality</strong></td>
+                                <td>Inconsistent, hard to audit</td>
+                                <td>Predictable, auditable, reproducible</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Collaboration</strong></td>
+                                <td>Difficult, knowledge in developer's head</td>
+                                <td>Easy, explicit documented requirements</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Maintenance</strong></td>
+                                <td>Difficult to modify and extend</td>
+                                <td>Easy to iterate and enhance</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎯 Key Benefits</h2>
+                <div class="phase-workflow">
+                    <div class="phase-step">
+                        <span class="emoji-large">🎯</span>
+                        <h3>Intent-Driven</h3>
+                        <p>Focus on the "what" and "why" before diving into the "how"</p>
+                    </div>
+                    <div class="phase-step">
+                        <span class="emoji-large">📝</span>
+                        <h3>Rich Specifications</h3>
+                        <p>Detailed specs with guardrails and organizational principles</p>
+                    </div>
+                    <div class="phase-step">
+                        <span class="emoji-large">🔄</span>
+                        <h3>Iterative Refinement</h3>
+                        <p>Multi-step refinement instead of one-shot generation</p>
+                    </div>
+                    <div class="phase-step">
+                        <span class="emoji-large">🤖</span>
+                        <h3>AI-Powered</h3>
+                        <p>Leverages advanced LLMs for spec interpretation and execution</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🚀 Use Cases</h2>
+                <div class="interactive-box" onclick="toggleContent('use-cases')">
+                    <h3>Click to explore: When to use Spec Kit</h3>
+                </div>
+                <div id="use-cases" class="hidden-content">
+                    <h3>🌟 0-to-1 Development ("Greenfield")</h3>
+                    <ul>
+                        <li>✨ Start with high-level requirements</li>
+                        <li>✨ Generate specifications from scratch</li>
+                        <li>✨ Plan implementation steps systematically</li>
+                        <li>✨ Build production-ready applications</li>
+                    </ul>
+
+                    <h3>🎨 Creative Exploration</h3>
+                    <ul>
+                        <li>🎭 Explore diverse solutions in parallel</li>
+                        <li>🎭 Support multiple technology stacks</li>
+                        <li>🎭 Experiment with different UX patterns</li>
+                    </ul>
+
+                    <h3>🔧 Iterative Enhancement ("Brownfield")</h3>
+                    <ul>
+                        <li>🔨 Add features to existing projects</li>
+                        <li>🔨 Modernize legacy systems</li>
+                        <li>🔨 Adapt and evolve processes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Pro Tip:</strong> Spec Kit works with any tech stack - it's not tied to specific technologies, programming languages, or frameworks. Perfect for your web + backend learning journey!
+            </div>
+        </div>
+
+        <!-- Core Concepts Section -->
+        <div class="section" id="concepts">
+            <div class="card">
+                <h2>📚 Core Philosophy</h2>
+                <p>Understanding the foundational principles of Spec-Driven Development:</p>
+                
+                <div class="interactive-box" onclick="toggleContent('philosophy')">
+                    <h3>🧠 Click to understand: The Four Pillars</h3>
+                </div>
+                <div id="philosophy" class="hidden-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pillar</th>
+                                <th>Description</th>
+                                <th>Why It Matters</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>📋 Intent-Driven</strong></td>
+                                <td>Specifications define the "what" before the "how"</td>
+                                <td>Ensures clarity and prevents scope creep</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🛡️ Rich Specs</strong></td>
+                                <td>Using guardrails and organizational principles</td>
+                                <td>Maintains consistency and quality standards</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔁 Multi-Step</strong></td>
+                                <td>Refinement rather than one-shot generation</td>
+                                <td>Produces better, more reliable results</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🤖 AI-Native</strong></td>
+                                <td>Heavy reliance on advanced model capabilities</td>
+                                <td>Leverages AI strengths while maintaining control</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🤖 Supported AI Agents</h2>
+                <p>Spec Kit is <strong class="highlight">model-agnostic</strong> and works with multiple AI coding assistants:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>AI Agent</th>
+                            <th>Support Status</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🎯 Claude Code</td>
+                            <td><span style="color: var(--color-success);">✅ Full Support</span></td>
+                            <td>Recommended for your learning</td>
+                        </tr>
+                        <tr>
+                            <td>🤖 GitHub Copilot</td>
+                            <td><span style="color: var(--color-success);">✅ Full Support</span></td>
+                            <td>Works seamlessly</td>
+                        </tr>
+                        <tr>
+                            <td>💎 Gemini CLI</td>
+                            <td><span style="color: var(--color-success);">✅ Full Support</span></td>
+                            <td>Google's AI assistant</td>
+                        </tr>
+                        <tr>
+                            <td>⚡ Cursor</td>
+                            <td><span style="color: var(--color-success);">✅ Full Support</span></td>
+                            <td>Popular IDE integration</td>
+                        </tr>
+                        <tr>
+                            <td>🌊 Windsurf</td>
+                            <td><span style="color: var(--color-success);">✅ Full Support</span></td>
+                            <td>Newer coding assistant</td>
+                        </tr>
+                        <tr>
+                            <td>☁️ Amazon Q</td>
+                            <td><span style="color: var(--color-warning);">⚠️ Limited</span></td>
+                            <td>No custom arguments support</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tip-box">
+                    <strong>💡 For your learning:</strong> Start with Claude Code or GitHub Copilot for the best experience!
+                </div>
+            </div>
+        </div>
+
+        <!-- Setup Section -->
+        <div class="section" id="setup">
+            <div class="card">
+                <h2>🔧 Prerequisites</h2>
+                <p>Before you begin, make sure you have these tools installed:</p>
+                
+                <ul class="checklist" id="prerequisites">
+                    <li onclick="toggleCheck(this)">✅ <strong>Operating System:</strong> Linux / macOS / Windows</li>
+                    <li onclick="toggleCheck(this)">✅ <strong>Git:</strong> Version control system</li>
+                    <li onclick="toggleCheck(this)">✅ <strong>Python 3.11+:</strong> Required for Specify CLI</li>
+                    <li onclick="toggleCheck(this)">✅ <strong>uv:</strong> Python package manager</li>
+                    <li onclick="toggleCheck(this)">✅ <strong>AI Coding Agent:</strong> Claude Code, Copilot, or Gemini CLI</li>
+                </ul>
+
+                <div class="tip-box">
+                    <strong>💡 Click each item above to mark it as completed!</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>⚡ Installation Steps</h2>
+                
+                <h3>Option 1: Persistent Installation (Recommended) 🌟</h3>
+                <p>Install once and use everywhere:</p>
+                
+                <div class="command-box">
+                    <button class="copy-btn" onclick="copyCommand(this, 'uv tool install specify-cli --from git+https://github.com/github/spec-kit.git')">📋 Copy</button>
+                    <code>uv tool install specify-cli --from git+https://github.com/github/spec-kit.git</code>
+                </div>
+
+                <p>Then use the tool directly:</p>
+                <div class="command-box">
+                    <button class="copy-btn" onclick="copyCommand(this, 'specify init <PROJECT_NAME>')">📋 Copy</button>
+                    <code>specify init &lt;PROJECT_NAME&gt;</code>
+                </div>
+
+                <h3>Option 2: One-time Usage</h3>
+                <p>Run directly without installing:</p>
+                
+                <div class="command-box">
+                    <button class="copy-btn" onclick="copyCommand(this, 'uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME>')">📋 Copy</button>
+                    <code>uvx --from git+https://github.com/github/spec-kit.git specify init &lt;PROJECT_NAME&gt;</code>
+                </div>
+
+                <div class="interactive-box" onclick="toggleContent('install-benefits')">
+                    <h3>❓ Why choose persistent installation?</h3>
+                </div>
+                <div id="install-benefits" class="hidden-content">
+                    <ul>
+                        <li>✨ Tool stays installed and available in PATH</li>
+                        <li>✨ No need to create shell aliases</li>
+                        <li>✨ Better tool management with <code>uv tool list</code>, <code>uv tool upgrade</code></li>
+                        <li>✨ Cleaner shell configuration</li>
+                        <li>✨ Faster execution (no download on each use)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🔍 Verify Installation</h2>
+                <p>Check that everything is set up correctly:</p>
+                
+                <div class="command-box">
+                    <button class="copy-btn" onclick="copyCommand(this, 'specify check')">📋 Copy</button>
+                    <code>specify check</code>
+                </div>
+
+                <p>This command verifies:</p>
+                <ul>
+                    <li>✅ Git installation</li>
+                    <li>✅ AI agent tools (claude, gemini, code, cursor, etc.)</li>
+                    <li>✅ System requirements</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Workflow Section -->
+        <div class="section" id="workflow">
+            <div class="card">
+                <h2>🔄 The Complete Workflow</h2>
+                <p>Spec Kit follows a <strong class="highlight">6-step structured workflow</strong>. Click each step to mark as completed:</p>
+                
+                <div class="phase-workflow">
+                    <div class="phase-step" onclick="completePhase(this, 0)">
+                        <span class="phase-number">0</span>
+                        <h3>🏛️ Constitution</h3>
+                        <p>Establish project principles</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 1)">
+                        <span class="phase-number">1</span>
+                        <h3>📋 Specify</h3>
+                        <p>Define requirements</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 2)">
+                        <span class="phase-number">2</span>
+                        <h3>❓ Clarify</h3>
+                        <p>Refine specifications</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 3)">
+                        <span class="phase-number">3</span>
+                        <h3>📐 Plan</h3>
+                        <p>Create tech plan</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 4)">
+                        <span class="phase-number">4</span>
+                        <h3>📝 Tasks</h3>
+                        <p>Break down work</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 5)">
+                        <span class="phase-number">5</span>
+                        <h3>⚡ Implement</h3>
+                        <p>Build the feature</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Step 0: 🏛️ Constitution</h2>
+                <div class="interactive-box" onclick="toggleContent('step-constitution')">
+                    <h3>Click to learn: Establishing Project Principles</h3>
+                </div>
+                <div id="step-constitution" class="hidden-content">
+                    <p><strong>Purpose:</strong> Create your project's governing principles that guide ALL subsequent development.</p>
+                    
+                    <h3>What to include:</h3>
+                    <ul>
+                        <li>📏 Code quality standards</li>
+                        <li>🧪 Testing requirements</li>
+                        <li>🎨 UX consistency guidelines</li>
+                        <li>⚡ Performance requirements</li>
+                        <li>🏛️ Decision-making governance</li>
+                    </ul>
+
+                    <h3>Command:</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyCommand(this, '/speckit.constitution')">📋 Copy</button>
+                        <code>/speckit.constitution Create principles focused on code quality, testing standards, user experience consistency, and performance requirements</code>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Why this matters:</strong> The constitution acts as the "North Star" for your AI agent, ensuring consistent decision-making throughout development.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Step 1: 📋 Specify</h2>
+                <div class="interactive-box" onclick="toggleContent('step-specify')">
+                    <h3>Click to learn: Creating the Specification</h3>
+                </div>
+                <div id="step-specify" class="hidden-content">
+                    <p><strong>Purpose:</strong> Describe WHAT you want to build and WHY, without worrying about the tech stack.</p>
+                    
+                    <h3>Focus on:</h3>
+                    <ul>
+                        <li>🎯 <strong>What:</strong> Features and functionality</li>
+                        <li>❤️ <strong>Why:</strong> User needs and business value</li>
+                        <li>🚫 <strong>NOT How:</strong> Avoid technical implementation details</li>
+                    </ul>
+
+                    <h3>Example Command:</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyCommand(this, '/speckit.specify')">📋 Copy</button>
+                        <code>/speckit.specify Build an application that helps me organize photos in separate albums. Albums are grouped by date and can be reorganized by drag-and-drop. Photos preview in a tile interface.</code>
+                    </div>
+
+                    <h3>What gets created:</h3>
+                    <ul>
+                        <li>📁 New branch (e.g., <code>001-photo-albums</code>)</li>
+                        <li>📄 Specification file in <code>specs/001-photo-albums/spec.md</code></li>
+                        <li>📖 User stories and functional requirements</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>💡 Best Practice:</strong> Be as explicit as possible about features, user flows, and edge cases. The more detail you provide, the better the AI can help you.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Step 2: ❓ Clarify</h2>
+                <div class="interactive-box" onclick="toggleContent('step-clarify')">
+                    <h3>Click to learn: Refining the Specification</h3>
+                </div>
+                <div id="step-clarify" class="hidden-content">
+                    <p><strong>Purpose:</strong> Clarify underspecified areas BEFORE creating the technical plan.</p>
+                    
+                    <h3>When to use:</h3>
+                    <ul>
+                        <li>✅ After creating initial spec</li>
+                        <li>✅ Before running <code>/speckit.plan</code></li>
+                        <li>✅ When requirements feel vague</li>
+                        <li>✅ To reduce downstream rework</li>
+                    </ul>
+
+                    <h3>Command:</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyCommand(this, '/speckit.clarify')">📋 Copy</button>
+                        <code>/speckit.clarify</code>
+                    </div>
+
+                    <p>The AI will ask structured questions to uncover missing details and record answers in a Clarifications section.</p>
+
+                    <div class="tip-box">
+                        <strong>⚠️ Important:</strong> Don't treat the first spec as final! Use this step to iterate and refine until the requirements are crystal clear.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Step 3: 📐 Plan</h2>
+                <div class="interactive-box" onclick="toggleContent('step-plan')">
+                    <h3>Click to learn: Creating Technical Implementation Plan</h3>
+                </div>
+                <div id="step-plan" class="hidden-content">
+                    <p><strong>Purpose:</strong> Define the HOW - tech stack, architecture, and implementation approach.</p>
+                    
+                    <h3>Specify:</h3>
+                    <ul>
+                        <li>🛠️ Technology stack (frameworks, libraries)</li>
+                        <li>🏗️ Architecture choices</li>
+                        <li>🗄️ Database selection</li>
+                        <li>🔌 API design approach</li>
+                        <li>📦 Dependencies and tools</li>
+                    </ul>
+
+                    <h3>Example Command:</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyCommand(this, '/speckit.plan')">📋 Copy</button>
+                        <code>/speckit.plan Use Vite with minimal libraries. Vanilla HTML, CSS, JavaScript. Store images locally with SQLite for metadata.</code>
+                    </div>
+
+                    <h3>What gets created:</h3>
+                    <ul>
+                        <li>📋 <code>plan.md</code> - Implementation strategy</li>
+                        <li>📊 <code>data-model.md</code> - Database schema</li>
+                        <li>🔗 <code>api-spec.json</code> - API contracts</li>
+                        <li>📚 <code>research.md</code> - Tech stack research</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>💡 For your web+backend project:</strong> This is where you'll specify modern web frameworks like Next.js, React, or Django. Don't worry if you're not familiar - the AI will help guide you!
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Step 4: 📝 Tasks</h2>
+                <div class="interactive-box" onclick="toggleContent('step-tasks')">
+                    <h3>Click to learn: Breaking Down Into Actionable Tasks</h3>
+                </div>
+                <div id="step-tasks" class="hidden-content">
+                    <p><strong>Purpose:</strong> Generate a detailed, ordered task list from your implementation plan.</p>
+                    
+                    <h3>Command:</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyCommand(this, '/speckit.tasks')">📋 Copy</button>
+                        <code>/speckit.tasks</code>
+                    </div>
+
+                    <h3>What gets created:</h3>
+                    <ul>
+                        <li>📝 <code>tasks.md</code> with organized task breakdown</li>
+                        <li>📦 Tasks organized by user story</li>
+                        <li>🔗 Dependency management (correct execution order)</li>
+                        <li>⚡ Parallel execution markers [P] for tasks that can run concurrently</li>
+                        <li>📂 Exact file paths for implementation</li>
+                        <li>🧪 Test-driven development structure</li>
+                        <li>✅ Checkpoint validation points</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>💡 Pro Tip:</strong> Review the generated tasks before implementing. This is your roadmap - make sure it makes sense!
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Step 5: ⚡ Implement</h2>
+                <div class="interactive-box" onclick="toggleContent('step-implement')">
+                    <h3>Click to learn: Executing the Implementation</h3>
+                </div>
+                <div id="step-implement" class="hidden-content">
+                    <p><strong>Purpose:</strong> Execute all tasks and build your feature according to the plan.</p>
+                    
+                    <h3>Command:</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyCommand(this, '/speckit.implement')">📋 Copy</button>
+                        <code>/speckit.implement</code>
+                    </div>
+
+                    <h3>What happens:</h3>
+                    <ul>
+                        <li>✅ Validates all prerequisites (constitution, spec, plan, tasks)</li>
+                        <li>📋 Parses task breakdown from <code>tasks.md</code></li>
+                        <li>🔄 Executes tasks in correct order</li>
+                        <li>⚡ Respects dependencies and parallel execution</li>
+                        <li>🧪 Follows TDD approach if defined</li>
+                        <li>📊 Provides progress updates</li>
+                        <li>❌ Handles errors appropriately</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>⚠️ Important:</strong> The AI will execute local CLI commands (npm, dotnet, etc.). Make sure you have the required tools installed on your machine!
+                    </div>
+
+                    <h3>After Implementation:</h3>
+                    <ul>
+                        <li>🧪 Test the application thoroughly</li>
+                        <li>🐛 Check browser console for runtime errors</li>
+                        <li>🔄 Copy/paste errors back to AI for resolution</li>
+                        <li>📝 Document any learnings or issues</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commands Section -->
+        <div class="section" id="commands">
+            <div class="card">
+                <h2>⌨️ Command Reference</h2>
+                <p>Quick reference for all Spec Kit commands:</p>
+                
+                <h3>Core Commands (Essential)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Purpose</th>
+                            <th>When to Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/speckit.constitution</code></td>
+                            <td>Create project principles</td>
+                            <td>First step, before anything else</td>
+                        </tr>
+                        <tr>
+                            <td><code>/speckit.specify</code></td>
+                            <td>Define requirements</td>
+                            <td>After constitution, describe WHAT to build</td>
+                        </tr>
+                        <tr>
+                            <td><code>/speckit.plan</code></td>
+                            <td>Create technical plan</td>
+                            <td>After spec is clarified, define HOW to build</td>
+                        </tr>
+                        <tr>
+                            <td><code>/speckit.tasks</code></td>
+                            <td>Generate task breakdown</td>
+                            <td>After plan is validated</td>
+                        </tr>
+                        <tr>
+                            <td><code>/speckit.implement</code></td>
+                            <td>Execute implementation</td>
+                            <td>After tasks are reviewed and approved</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Optional Commands (Quality Enhancement)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Purpose</th>
+                            <th>When to Use</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/speckit.clarify</code></td>
+                            <td>Clarify underspecified areas</td>
+                            <td>After /speckit.specify, before /speckit.plan</td>
+                        </tr>
+                        <tr>
+                            <td><code>/speckit.analyze</code></td>
+                            <td>Cross-artifact consistency check</td>
+                            <td>After /speckit.tasks, before /speckit.implement</td>
+                        </tr>
+                        <tr>
+                            <td><code>/speckit.checklist</code></td>
+                            <td>Generate quality checklists</td>
+                            <td>Throughout process for validation</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>🛠️ CLI Commands</h2>
+                <p>Commands for the Specify CLI tool:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>specify init</code></td>
+                            <td>Initialize new project</td>
+                            <td><code>specify init my-project</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>specify check</code></td>
+                            <td>Verify installation</td>
+                            <td><code>specify check</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>--ai</code></td>
+                            <td>Specify AI agent</td>
+                            <td><code>specify init myapp --ai claude</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>--here</code></td>
+                            <td>Init in current directory</td>
+                            <td><code>specify init --here</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>--force</code></td>
+                            <td>Force overwrite</td>
+                            <td><code>specify init . --force</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>--no-git</code></td>
+                            <td>Skip git initialization</td>
+                            <td><code>specify init app --no-git</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="command-box">
+                    <button class="copy-btn" onclick="copyCommand(this, 'specify init my-web-app --ai claude')">📋 Copy</button>
+                    <code>specify init my-web-app --ai claude</code>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📂 Project Structure</h2>
+                <p>After initialization, your project will have this structure:</p>
+                
+                <div class="command-box">
+                    <code style="color: var(--color-text); display: block; padding: 1rem;">.specify/
+├── memory/
+│   └── constitution.md          # Project principles
+├── scripts/
+│   ├── create-new-feature.sh    # Helper scripts
+│   ├── setup-plan.sh
+│   └── update-claude-md.sh
+├── specs/
+│   └── 001-feature-name/        # Feature specifications
+│       ├── spec.md              # Requirements
+│       ├── plan.md              # Implementation plan
+│       ├── tasks.md             # Task breakdown
+│       ├── data-model.md        # Database schema
+│       └── contracts/           # API contracts
+└── templates/
+    ├── spec-template.md         # Templates for new features
+    ├── plan-template.md
+    └── tasks-template.md</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deep Dive Section -->
+        <div class="section" id="deepdive">
+            <div class="card" style="background: linear-gradient(135deg, rgba(188, 140, 255, 0.1), rgba(247, 120, 186, 0.1)); border: 2px solid var(--color-purple);">
+                <h2 style="color: var(--color-purple);">⚔️ Level 2: Deep Dive into Spec-Driven Development</h2>
+                <p style="font-size: 1.2rem;">🎮 <strong>Solo Leveling Mode Unlocked!</strong> You've mastered the basics. Now dive deeper into the complete methodology, advanced patterns, and real-world workflows.</p>
+                
+                <div class="tip-box" style="background: rgba(188, 140, 255, 0.15); border-left-color: var(--color-purple);">
+                    <strong style="color: var(--color-purple);">💎 Advanced Content:</strong> This section covers the comprehensive Spec-Driven Development methodology from the official documentation. Perfect for technical managers who want to understand the full process.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎯 The Complete SDD Methodology</h2>
+                <div class="interactive-box" onclick="toggleContent('methodology-overview')">
+                    <h3>Click to explore: What makes SDD different from traditional development?</h3>
+                </div>
+                <div id="methodology-overview" class="hidden-content">
+                    <p>Spec-Driven Development represents a fundamental shift in how we approach software development with AI agents:</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Traditional Development</th>
+                                <th>Spec-Driven Development</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Code is the source of truth</td>
+                                <td>Specifications are the source of truth</td>
+                            </tr>
+                            <tr>
+                                <td>Documentation often outdated</td>
+                                <td>Specs always current, drive implementation</td>
+                            </tr>
+                            <tr>
+                                <td>AI generates code from vague prompts</td>
+                                <td>AI executes from structured specifications</td>
+                            </tr>
+                            <tr>
+                                <td>Hard to reproduce or audit</td>
+                                <td>Fully auditable and reproducible</td>
+                            </tr>
+                            <tr>
+                                <td>Knowledge in developer's head</td>
+                                <td>Knowledge explicitly documented</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🏗️ The Six-Phase Deep Dive</h2>
+                <p>Each phase builds on the previous one, creating a robust foundation for AI-driven development:</p>
+
+                <div class="phase-workflow">
+                    <div class="phase-step" onclick="completePhase(this, 6)">
+                        <span class="phase-number">1</span>
+                        <span class="emoji-large">🏛️</span>
+                        <h3>Constitution</h3>
+                        <p>Project DNA & Principles</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 7)">
+                        <span class="phase-number">2</span>
+                        <span class="emoji-large">📋</span>
+                        <h3>Specification</h3>
+                        <p>Requirements & User Stories</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 8)">
+                        <span class="phase-number">3</span>
+                        <span class="emoji-large">❓</span>
+                        <h3>Clarification</h3>
+                        <p>Refinement & Validation</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 9)">
+                        <span class="phase-number">4</span>
+                        <span class="emoji-large">📐</span>
+                        <h3>Planning</h3>
+                        <p>Architecture & Design</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 10)">
+                        <span class="phase-number">5</span>
+                        <span class="emoji-large">📝</span>
+                        <h3>Tasks</h3>
+                        <p>Breakdown & Ordering</p>
+                    </div>
+                    <div class="phase-step" onclick="completePhase(this, 11)">
+                        <span class="phase-number">6</span>
+                        <span class="emoji-large">⚡</span>
+                        <h3>Implementation</h3>
+                        <p>Execution & Delivery</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Phase 1: 🏛️ Constitution - Project DNA</h2>
+                <div class="interactive-box" onclick="toggleContent('deep-constitution')">
+                    <h3>Click to master: Creating Robust Project Principles</h3>
+                </div>
+                <div id="deep-constitution" class="hidden-content">
+                    <h3>🎯 Purpose & Philosophy</h3>
+                    <p>The constitution serves as your project's "North Star" - a set of immutable principles that guide every decision throughout development. Unlike traditional requirements that change frequently, these principles remain stable.</p>
+
+                    <h3>📋 What to Include</h3>
+                    <ul>
+                        <li><strong>Code Quality Standards:</strong> Testing requirements, code review processes, documentation expectations</li>
+                        <li><strong>Technical Constraints:</strong> Performance benchmarks, security requirements, scalability targets</li>
+                        <li><strong>UX Principles:</strong> Accessibility standards, design system adherence, user experience consistency</li>
+                        <li><strong>Development Practices:</strong> Git workflow, CI/CD requirements, deployment strategies</li>
+                        <li><strong>Decision Framework:</strong> How to resolve conflicts, prioritization criteria, trade-off guidelines</li>
+                    </ul>
+
+                    <h3>💎 Advanced Patterns</h3>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyCommand(this, '/speckit.constitution')">📋 Copy</button>
+                        <code>/speckit.constitution Create a comprehensive constitution for an enterprise web application. Include:
+1. Security-first principles (OWASP Top 10 compliance, data encryption)
+2. Performance targets (< 2s initial load, < 100ms API response)
+3. Accessibility requirements (WCAG 2.1 AA compliance)
+4. Testing mandates (80% code coverage, E2E for critical paths)
+5. Code quality rules (TypeScript strict mode, ESLint enforcement)
+6. Review process (2 approvals required, automated CI checks)
+7. Deployment standards (blue-green deployments, automated rollback)</code>
+                    </div>
+
+                    <h3>⚠️ Common Pitfalls</h3>
+                    <ul>
+                        <li>❌ <strong>Too Vague:</strong> "Write good code" → ✅ "All functions must have TypeScript types, JSDoc comments, and unit tests"</li>
+                        <li>❌ <strong>Too Rigid:</strong> "Never use external libraries" → ✅ "Prefer standard library; justify external dependencies with security audit"</li>
+                        <li>❌ <strong>Contradictory:</strong> "Move fast and break things" + "100% test coverage" → ✅ Clear prioritization framework</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>💡 Pro Tip:</strong> Your constitution should fit on 1-2 pages. If it's longer, you're being too prescriptive. Focus on principles, not procedures.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Phase 2: 📋 Specification - Capturing Requirements</h2>
+                <div class="interactive-box" onclick="toggleContent('deep-specification')">
+                    <h3>Click to master: Writing Executable Specifications</h3>
+                </div>
+                <div id="deep-specification" class="hidden-content">
+                    <h3>🎯 The Art of Specification</h3>
+                    <p>A great specification is <strong>precise yet flexible</strong>, <strong>complete yet concise</strong>. It should answer "what" and "why" without constraining "how".</p>
+
+                    <h3>📐 Structure Template</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Section</th>
+                                <th>Purpose</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Overview</strong></td>
+                                <td>High-level summary</td>
+                                <td>"Build a photo album organizer for personal use"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>User Stories</strong></td>
+                                <td>User perspectives</td>
+                                <td>"As a user, I want to drag-and-drop photos between albums"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Functional Requirements</strong></td>
+                                <td>What system must do</td>
+                                <td>"System shall support albums with 1-1000 photos"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Non-Functional Requirements</strong></td>
+                                <td>Quality attributes</td>
+                                <td>"Album loading shall complete within 500ms"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Constraints</strong></td>
+                                <td>Boundaries & limits</td>
+                                <td>"No cloud storage; all data stored locally"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Success Criteria</strong></td>
+                                <td>Definition of done</td>
+                                <td>"User can organize 500 photos in < 5 minutes"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>✍️ Writing Effective User Stories</h3>
+                    <div class="command-box">
+                        <code style="color: var(--color-text); display: block; padding: 1rem;"><strong>Format:</strong> As a [role], I want to [action], so that [benefit]
+
+<strong>❌ Bad:</strong> "Users can upload photos"
+<strong>✅ Good:</strong> "As a photographer, I want to bulk upload 100+ photos at once, so that I can quickly organize a photo shoot"
+
+<strong>❌ Bad:</strong> "The app should be fast"
+<strong>✅ Good:</strong> "As a mobile user with 3G connection, I want album thumbnails to load within 2 seconds, so that I can browse without frustration"
+
+<strong>❌ Bad:</strong> "Add search feature"
+<strong>✅ Good:</strong> "As a user with 50+ albums, I want to search by date, location, or tag, so that I can find specific memories in seconds"</code>
+                    </div>
+
+                    <h3>🔍 Acceptance Criteria Pattern</h3>
+                    <p>Each user story should have testable acceptance criteria:</p>
+                    <div class="command-box">
+                        <code style="color: var(--color-text); display: block; padding: 1rem;"><strong>User Story:</strong> As a user, I want to drag photos between albums
+
+<strong>Acceptance Criteria:</strong>
+✓ Given I'm viewing an album with photos
+  When I drag a photo to another album
+  Then the photo appears in the destination album
+  And the photo is removed from the source album
+  And the change is saved immediately
+
+✓ Given I drag a photo to an invalid location
+  Then the drag operation is cancelled
+  And the photo returns to its original position
+  And an error message is displayed
+
+✓ Given I'm dragging multiple photos (Shift+Click)
+  When I drop them on an album
+  Then all selected photos move together
+  And the operation completes within 2 seconds</code>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Pro Tip:</strong> Use the "Given-When-Then" format for acceptance criteria. It forces you to think about preconditions, actions, and outcomes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Phase 3: ❓ Clarification - Structured Refinement</h2>
+                <div class="interactive-box" onclick="toggleContent('deep-clarification')">
+                    <h3>Click to master: The Clarification Process</h3>
+                </div>
+                <div id="deep-clarification" class="hidden-content">
+                    <h3>🎯 Why Clarification Matters</h3>
+                    <p>This phase prevents the most expensive bugs: <strong>requirements misunderstandings</strong>. Finding ambiguities before planning saves 10-100x the effort of fixing them in production.</p>
+
+                    <h3>📋 The Clarification Workflow</h3>
+                    <ol>
+                        <li><strong>AI Analysis:</strong> Agent reads spec and identifies underspecified areas</li>
+                        <li><strong>Structured Questioning:</strong> AI asks targeted questions about gaps</li>
+                        <li><strong>Documentation:</strong> Answers recorded in Clarifications section</li>
+                        <li><strong>Iteration:</strong> Process repeats until no ambiguities remain</li>
+                    </ol>
+
+                    <h3>🔍 Types of Clarification Questions</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Example Question</th>
+                                <th>Why It Matters</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Scope Boundaries</strong></td>
+                                <td>"What happens when user uploads a 10GB video?"</td>
+                                <td>Defines system limits</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Error Handling</strong></td>
+                                <td>"What if drag-and-drop fails mid-operation?"</td>
+                                <td>Ensures robustness</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Edge Cases</strong></td>
+                                <td>"Can an album have zero photos? Negative date?"</td>
+                                <td>Prevents crashes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>User Flows</strong></td>
+                                <td>"Can user undo an album deletion? How far back?"</td>
+                                <td>UX completeness</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Integrity</strong></td>
+                                <td>"What if two users edit the same album simultaneously?"</td>
+                                <td>Concurrency handling</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance</strong></td>
+                                <td>"How many albums is the system expected to handle?"</td>
+                                <td>Scalability planning</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>💬 Clarification Dialogue Example</h3>
+                    <div class="command-box">
+                        <div style="color: var(--color-text); font-family: 'Courier New', monospace; white-space: pre-wrap; padding: 1rem;"><strong style="color: var(--color-primary);">AI:</strong> "I notice the spec mentions 'albums grouped by date.' Could you clarify:
+  1. Is this automatic grouping based on photo metadata, or manual user assignment?
+  2. What date format should be used (YYYY-MM-DD, Month/Year, custom)?
+  3. How should photos with missing date metadata be handled?"
+
+<strong style="color: var(--color-success);">You:</strong> "Good catch! Let me clarify:
+  1. Automatic grouping based on photo EXIF date
+  2. Use Month/Year format (e.g., 'January 2024')
+  3. Photos without dates go to 'Unsorted' album for manual organization"
+
+<strong style="color: var(--color-primary);">AI:</strong> "Thank you. I'll document this in the Clarifications section.
+  Follow-up: Should the 'Unsorted' album be persistent or temporary?"
+
+<strong style="color: var(--color-success);">You:</strong> "Persistent - users might want to keep it for ongoing organization"</div>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 Pro Tip:</strong> The AI will ask better questions if your initial spec is detailed. "Garbage in, garbage out" applies to specifications too!
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Phase 4: 📐 Planning - Technical Architecture</h2>
+                <div class="interactive-box" onclick="toggleContent('deep-planning')">
+                    <h3>Click to master: Creating Implementation Plans</h3>
+                </div>
+                <div id="deep-planning" class="hidden-content">
+                    <h3>🎯 From Requirements to Architecture</h3>
+                    <p>This phase translates your <strong>what</strong> into <strong>how</strong>. Here you make critical technical decisions that will shape the entire implementation.</p>
+
+                    <h3>📋 Planning Components</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Artifact</th>
+                                <th>Contents</th>
+                                <th>Key Decisions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>plan.md</strong></td>
+                                <td>Tech stack, architecture overview</td>
+                                <td>Framework choice, design patterns</td>
+                            </tr>
+                            <tr>
+                                <td><strong>data-model.md</strong></td>
+                                <td>Database schema, relationships</td>
+                                <td>SQL vs NoSQL, normalization level</td>
+                            </tr>
+                            <tr>
+                                <td><strong>api-spec.json</strong></td>
+                                <td>REST/GraphQL contracts</td>
+                                <td>API design, versioning strategy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>research.md</strong></td>
+                                <td>Technology investigations</td>
+                                <td>Library selection, compatibility</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>🛠️ Tech Stack Selection Framework</h3>
+                    <p><strong>For your web + backend project, consider:</strong></p>
+                    
+                    <div class="command-box">
+                        <code style="color: var(--color-text); display: block; padding: 1rem;"><strong>Frontend Options:</strong>
+✅ Next.js (React): Full-stack, great DX, large community
+✅ SvelteKit: Lightweight, fast, less complex than React
+✅ Vue + Vite: Progressive, flexible, good for learning
+
+<strong>Backend Options:</strong>
+✅ Next.js API Routes: Unified codebase, TypeScript throughout
+✅ Express/Fastify: Mature Node.js, maximum control
+✅ Django/FastAPI: Python, great for iOS dev familiar with Swift concepts
+
+<strong>Database Options:</strong>
+✅ PostgreSQL: Robust, ACID compliant, great for relational data
+✅ SQLite: Zero config, perfect for learning and prototypes
+✅ Supabase: PostgreSQL + auth + realtime, minimal backend code
+
+<strong>Recommendation for iOS Dev:</strong>
+Start with Next.js + Supabase - similar patterns to SwiftUI + Firebase,
+but web-native. TypeScript will feel familiar coming from Swift.</code>
+                    </div>
+
+                    <h3>🏗️ Architecture Decision Records (ADRs)</h3>
+                    <p>Document key decisions with context and rationale:</p>
+                    <div class="command-box">
+                        <code style="color: var(--color-text); display: block; padding: 1rem;"><strong>Decision:</strong> Use Next.js with Server Components for photo album app
+
+<strong>Context:</strong>
+- Need server-side rendering for SEO and performance
+- Want unified TypeScript codebase (frontend + backend)
+- Team has React experience, none with Vue/Svelte
+- Need file upload handling on backend
+
+<strong>Options Considered:</strong>
+1. Next.js + API Routes (chosen)
+2. React SPA + Express backend
+3. Django + React
+
+<strong>Decision Rationale:</strong>
+Next.js provides best DX with unified codebase, built-in API routes,
+and Server Components for optimal performance. Supabase integration
+is straightforward, and large community means easy troubleshooting.
+
+<strong>Consequences:</strong>
++ Single language/framework to learn
++ Built-in optimizations (image optimization, code splitting)
++ Easy deployment to Vercel
+- Lock-in to React ecosystem
+- Server Components learning curve</code>
+                    </div>
+
+                    <div class="tip-box">
+                        <strong>💡 For Technical Managers:</strong> Use this phase to validate AI's technical choices. Ask "Why Next.js over Express?" and ensure the AI can justify decisions based on your constitution and requirements.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Phase 5: 📝 Tasks - Breaking Down Work</h2>
+                <div class="interactive-box" onclick="toggleContent('deep-tasks')">
+                    <h3>Click to master: Creating Executable Task Lists</h3>
+                </div>
+                <div id="deep-tasks" class="hidden-content">
+                    <h3>🎯 From Plan to Action</h3>
+                    <p>This phase transforms your architecture into a <strong>step-by-step execution plan</strong> that the AI (or human developer) can follow precisely.</p>
+
+                    <h3>📋 Task Breakdown Principles</h3>
+                    <ul>
+                        <li><strong>Atomic:</strong> Each task is small enough to complete in one sitting (1-4 hours)</li>
+                        <li><strong>Ordered:</strong> Dependencies are explicit; tasks execute in correct sequence</li>
+                        <li><strong>Testable:</strong> Each task has clear success criteria</li>
+                        <li><strong>Parallelizable:</strong> Independent tasks marked [P] for concurrent execution</li>
+                        <li><strong>Reversible:</strong> Tasks can be undone/rolled back if needed</li>
+                    </ul>
+
+                    <h3>🔢 Task Organization Pattern</h3>
+                    <div class="command-box">
+                        <code style="color: var(--color-text); display: block; padding: 1rem;"><strong>User Story:</strong> As a user, I want to create photo albums
+
+<strong>Phase 1: Data Layer</strong>
+├─ Task 1.1: Create database schema for albums table
+│  Files: db/schema.sql
+│  Dependencies: None
+│  Tests: Schema validation, migration runs successfully
+│
+├─ Task 1.2: Create database schema for photos table [P]
+│  Files: db/schema.sql
+│  Dependencies: None (parallel with 1.1)
+│  Tests: Schema validation, foreign key constraints work
+│
+└─ Task 1.3: Create album repository with CRUD operations
+   Files: src/repositories/albumRepository.ts
+   Dependencies: 1.1, 1.2
+   Tests: Unit tests for create/read/update/delete
+
+<strong>Phase 2: API Layer</strong>
+├─ Task 2.1: Create POST /api/albums endpoint
+│  Files: src/app/api/albums/route.ts
+│  Dependencies: 1.3
+│  Tests: Integration test - creates album, returns 201
+│
+├─ Task 2.2: Create GET /api/albums endpoint [P]
+│  Files: src/app/api/albums/route.ts
+│  Dependencies: 1.3
+│  Tests: Integration test - returns album list
+│
+└─ Task 2.3: Add authentication middleware
+   Files: src/middleware/auth.ts
+   Dependencies: None
+   Tests: Unit tests for token validation
+
+<strong>Phase 3: UI Layer</strong>
+└─ Task 3.1: Create album creation form component
+   Files: src/components/AlbumForm.tsx
+   Dependencies: 2.1, 2.3
+   Tests: Component test - form submission calls API</code>
+                    </div>
+
+                    <h3>⚡ Parallel Execution Strategy</h3>
+                    <p>Mark independent tasks with <code>[P]</code> to speed up development:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Can Run in Parallel</th>
+                                <th>Must Run Sequentially</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>✅ Different database tables</td>
+                                <td>❌ Table creation → Repository using it</td>
+                            </tr>
+                            <tr>
+                                <td>✅ Independent API endpoints</td>
+                                <td>❌ API → Frontend component calling it</td>
+                            </tr>
+                            <tr>
+                                <td>✅ Separate UI components</td>
+                                <td>❌ Parent component → Child component</td>
+                            </tr>
+                            <tr>
+                                <td>✅ Unit tests for different modules</td>
+                                <td>❌ Implementation → Tests for that code</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="tip-box">
+                        <strong>💡 Pro Tip:</strong> Review the generated tasks.md BEFORE implementation. This is your last chance to catch ordering issues or missing steps!
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Phase 6: ⚡ Implementation - Execution</h2>
+                <div class="interactive-box" onclick="toggleContent('deep-implementation')">
+                    <h3>Click to master: AI-Driven Development</h3>
+                </div>
+                <div id="deep-implementation" class="hidden-content">
+                    <h3>🎯 The Implementation Loop</h3>
+                    <p>This is where Spec Kit shines: the AI agent executes your plan <strong>precisely and reproducibly</strong>.</p>
+
+                    <h3>🔄 Execution Flow</h3>
+                    <ol>
+                        <li><strong>Validation:</strong> AI checks all prerequisites exist (constitution, spec, plan, tasks)</li>
+                        <li><strong>Task Selection:</strong> AI picks next task based on dependencies</li>
+                        <li><strong>Code Generation:</strong> AI writes code according to task specification</li>
+                        <li><strong>Testing:</strong> AI runs tests (if TDD enabled)</li>
+                        <li><strong>Verification:</strong> AI checks success criteria</li>
+                        <li><strong>Commit:</strong> AI commits changes with descriptive message</li>
+                        <li><strong>Loop:</strong> Repeat until all tasks complete</li>
+                    </ol>
+
+                    <h3>🧪 Test-Driven Development Integration</h3>
+                    <p>If your constitution mandates TDD, the AI will:</p>
+                    <div class="command-box">
+                        <code style="color: var(--color-text); display: block; padding: 1rem;"><strong>For each task:</strong>
+1. Write failing test first (RED)
+2. Implement minimal code to pass (GREEN)
+3. Refactor for quality (REFACTOR)
+4. Verify all tests still pass
+5. Commit changes
+
+<strong>Example:</strong>
+Task: Create POST /api/albums endpoint
+
+Step 1 (RED): Write test
+→ test('POST /api/albums creates album', async () => {
+    const res = await fetch('/api/albums', {
+      method: 'POST',
+      body: JSON.stringify({ name: 'Vacation' })
+    });
+    expect(res.status).toBe(201);
+  });
+→ Test fails (endpoint doesn't exist yet) ✅
+
+Step 2 (GREEN): Implement endpoint
+→ export async function POST(req) {
+    const { name } = await req.json();
+    const album = await db.albums.create({ name });
+    return new Response(JSON.stringify(album), { status: 201 });
+  }
+→ Test passes ✅
+
+Step 3 (REFACTOR): Add validation, error handling
+→ if (!name || name.length < 1) return new Response('Invalid name', { status: 400 });
+→ Tests still pass ✅</code>
+                    </div>
+
+                    <h3>🐛 Debugging & Iteration</h3>
+                    <p>When implementation hits issues:</p>
+                    <ul>
+                        <li><strong>Runtime Errors:</strong> Copy browser console errors back to AI for fixing</li>
+                        <li><strong>Test Failures:</strong> AI analyzes failure and adjusts implementation</li>
+                        <li><strong>Performance Issues:</strong> Ask AI to profile and optimize specific areas</li>
+                        <li><strong>Design Mismatches:</strong> Update spec/plan, regenerate tasks, re-implement</li>
+                    </ul>
+
+                    <h3>✅ Quality Gates</h3>
+                    <p>Before marking implementation complete:</p>
+                    <ul class="checklist">
+                        <li onclick="toggleCheck(this)">✅ All tasks from tasks.md completed</li>
+                        <li onclick="toggleCheck(this)">✅ All tests passing (unit + integration)</li>
+                        <li onclick="toggleCheck(this)">✅ Code meets constitution standards (linting, formatting)</li>
+                        <li onclick="toggleCheck(this)">✅ Manual testing of critical user flows</li>
+                        <li onclick="toggleCheck(this)">✅ Performance benchmarks met</li>
+                        <li onclick="toggleCheck(this)">✅ Accessibility checks passed</li>
+                        <li onclick="toggleCheck(this)">✅ Security scan clean (dependency audit)</li>
+                        <li onclick="toggleCheck(this)">✅ Documentation updated</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>⚠️ Critical for New Web Developers:</strong> The AI will execute npm/yarn commands, start dev servers, and run builds. Make sure you understand what each command does before letting the AI run it!
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎓 Advanced Topics & Best Practices</h2>
+                <div class="interactive-box" onclick="toggleContent('advanced-topics')">
+                    <h3>Click to explore: Pro-Level SDD Techniques</h3>
+                </div>
+                <div id="advanced-topics" class="hidden-content">
+                    <h3>🔄 Iterative Enhancement (Brownfield)</h3>
+                    <p>Adding features to existing projects:</p>
+                    <ul>
+                        <li><strong>Start with Context:</strong> Document current architecture before specifying new features</li>
+                        <li><strong>Impact Analysis:</strong> Identify which existing components need modification</li>
+                        <li><strong>Backward Compatibility:</strong> Ensure new features don't break existing functionality</li>
+                        <li><strong>Incremental Delivery:</strong> Break large features into small, deployable chunks</li>
+                    </ul>
+
+                    <h3>🎨 Parallel Exploration</h3>
+                    <p>Exploring multiple implementation approaches:</p>
+                    <ul>
+                        <li>Create separate branches for each approach (e.g., <code>002-photo-albums-react</code>, <code>002-photo-albums-vue</code>)</li>
+                        <li>Use same spec, different plans for each tech stack</li>
+                        <li>Compare implementations side-by-side</li>
+                        <li>Merge best approach into main</li>
+                    </ul>
+
+                    <h3>👥 Team Collaboration</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>SDD Responsibilities</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Product Manager</strong></td>
+                                <td>Write constitution, create specs, validate clarifications</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tech Lead</strong></td>
+                                <td>Review plans, validate architecture decisions, approve tasks</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Developer</strong></td>
+                                <td>Execute implementation, write tests, debug issues</td>
+                            </tr>
+                            <tr>
+                                <td><strong>QA Engineer</strong></td>
+                                <td>Validate acceptance criteria, create test scenarios</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>📊 Measuring SDD Success</h3>
+                    <p>Track these metrics to evaluate SDD effectiveness:</p>
+                    <ul>
+                        <li><strong>Spec Clarity Score:</strong> % of tasks completed without spec changes</li>
+                        <li><strong>First-Time Quality:</strong> % of code passing review without revisions</li>
+                        <li><strong>Rework Rate:</strong> % of tasks requiring re-implementation</li>
+                        <li><strong>Time to Production:</strong> Days from spec to deployment</li>
+                        <li><strong>Bug Density:</strong> Post-release bugs per 1000 lines of code</li>
+                    </ul>
+
+                    <div class="tip-box">
+                        <strong>💡 For Your Team:</strong> Start measuring these from day one. After 3-5 features, you'll have solid data to demonstrate SDD's value to stakeholders.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, rgba(188, 140, 255, 0.1), rgba(247, 120, 186, 0.1)); border: 2px solid var(--color-purple);">
+                <h2 style="color: var(--color-purple);">🎯 You've Leveled Up!</h2>
+                <p style="font-size: 1.2rem;">You've completed the Deep Dive into Spec-Driven Development. You now understand:</p>
+                <ul>
+                    <li>✅ The complete 6-phase SDD methodology</li>
+                    <li>✅ How to write executable specifications</li>
+                    <li>✅ Advanced patterns for planning and task breakdown</li>
+                    <li>✅ Best practices for team collaboration</li>
+                    <li>✅ How to measure and improve your SDD process</li>
+                </ul>
+                <div class="tip-box" style="background: rgba(188, 140, 255, 0.15); border-left-color: var(--color-purple);">
+                    <strong style="color: var(--color-purple);">🚀 Next Steps:</strong> Put this knowledge into practice! Start with a small web+backend project following the complete workflow. Reference this guide whenever you need detailed guidance.
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div class="section" id="quiz">
+            <div class="card">
+                <h2>🎯 Knowledge Check</h2>
+                <p>Test your understanding of Spec Kit concepts:</p>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q1: What is the main difference between Spec-Driven Development and traditional "vibe coding"?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">A) SDD is faster than vibe coding</li>
+                    <li onclick="checkAnswer(this, true)">B) SDD makes specifications executable and central to development, not just temporary scaffolding</li>
+                    <li onclick="checkAnswer(this, false)">C) SDD doesn't use AI agents</li>
+                    <li onclick="checkAnswer(this, false)">D) SDD only works with specific programming languages</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q2: What should you focus on when using the /speckit.specify command?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">A) The tech stack and framework choices</li>
+                    <li onclick="checkAnswer(this, true)">B) The WHAT and WHY, without tech stack details</li>
+                    <li onclick="checkAnswer(this, false)">C) Writing code directly</li>
+                    <li onclick="checkAnswer(this, false)">D) Database schema design</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q3: When should you run /speckit.clarify?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">A) After implementing the code</li>
+                    <li onclick="checkAnswer(this, false)">B) Before creating the constitution</li>
+                    <li onclick="checkAnswer(this, true)">C) After creating the spec, BEFORE creating the technical plan</li>
+                    <li onclick="checkAnswer(this, false)">D) It's optional and can be skipped</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q4: What is the purpose of the constitution step?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">A) To define the database schema</li>
+                    <li onclick="checkAnswer(this, true)">B) To establish project governing principles that guide all subsequent development</li>
+                    <li onclick="checkAnswer(this, false)">C) To write the initial code</li>
+                    <li onclick="checkAnswer(this, false)">D) To select the AI agent</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q5: Which AI agents have full support in Spec Kit?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAnswer(this, false)">A) Only Claude Code</li>
+                    <li onclick="checkAnswer(this, false)">B) Only GitHub Copilot</li>
+                    <li onclick="checkAnswer(this, true)">C) Claude Code, GitHub Copilot, Gemini CLI, Cursor, Windsurf, and many others</li>
+                    <li onclick="checkAnswer(this, false)">D) No AI agents are supported yet</li>
+                </ul>
+            </div>
+
+            <div class="card" id="quizResults" style="display: none;">
+                <h2>🎉 Quiz Complete!</h2>
+                <p id="scoreText"></p>
+                <div class="tip-box">
+                    <strong>🚀 Next Steps:</strong> Ready to level up? Head to Level 2: Deep Dive for advanced concepts!
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Quiz Section -->
+        <div class="section" id="advquiz">
+            <div class="card" style="background: linear-gradient(135deg, rgba(188, 140, 255, 0.1), rgba(247, 120, 186, 0.1)); border: 2px solid var(--color-purple);">
+                <h2 style="color: var(--color-purple);">💎 Advanced Knowledge Check</h2>
+                <p style="font-size: 1.2rem;">🎓 Test your mastery of advanced Spec-Driven Development concepts!</p>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q1: In the SDD workflow, what is the primary purpose of the constitution phase?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAdvAnswer(this, false)">A) To define the database schema</li>
+                    <li onclick="checkAdvAnswer(this, true)">B) To establish immutable project principles that guide all decisions throughout development</li>
+                    <li onclick="checkAdvAnswer(this, false)">C) To select the tech stack</li>
+                    <li onclick="checkAdvAnswer(this, false)">D) To create user stories</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q2: What is the correct order for creating a comprehensive specification?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAdvAnswer(this, false)">A) Plan → Specify → Clarify → Tasks</li>
+                    <li onclick="checkAdvAnswer(this, true)">B) Specify → Clarify → Plan → Tasks → Implement</li>
+                    <li onclick="checkAdvAnswer(this, false)">C) Constitution → Plan → Specify → Implement</li>
+                    <li onclick="checkAdvAnswer(this, false)">D) Specify → Plan → Implement → Clarify</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q3: What does the [P] marker in task breakdown indicate?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAdvAnswer(this, false)">A) Priority task that must be completed first</li>
+                    <li onclick="checkAdvAnswer(this, false)">B) Pending task awaiting approval</li>
+                    <li onclick="checkAdvAnswer(this, true)">C) Task that can run in parallel with other [P] tasks</li>
+                    <li onclick="checkAdvAnswer(this, false)">D) Production-ready task</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q4: In brownfield development, what is the recommended first step?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAdvAnswer(this, false)">A) Immediately start coding new features</li>
+                    <li onclick="checkAdvAnswer(this, true)">B) Document current architecture before specifying new features</li>
+                    <li onclick="checkAdvAnswer(this, false)">C) Rewrite the entire codebase</li>
+                    <li onclick="checkAdvAnswer(this, false)">D) Skip the constitution phase</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q5: What is the purpose of Architecture Decision Records (ADRs)?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAdvAnswer(this, false)">A) To track bugs in the system</li>
+                    <li onclick="checkAdvAnswer(this, false)">B) To record daily standup notes</li>
+                    <li onclick="checkAdvAnswer(this, true)">C) To document key technical decisions with context, rationale, and consequences</li>
+                    <li onclick="checkAdvAnswer(this, false)">D) To store API credentials</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q6: In Test-Driven Development with SDD, what is the correct order?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAdvAnswer(this, false)">A) Write code → Write tests → Refactor</li>
+                    <li onclick="checkAdvAnswer(this, true)">B) Write failing test (RED) → Implement to pass (GREEN) → Refactor</li>
+                    <li onclick="checkAdvAnswer(this, false)">C) Refactor → Test → Implement</li>
+                    <li onclick="checkAdvAnswer(this, false)">D) Write tests after deployment</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q7: What metric measures the percentage of tasks completed without spec changes?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAdvAnswer(this, false)">A) Time to Production</li>
+                    <li onclick="checkAdvAnswer(this, false)">B) Bug Density</li>
+                    <li onclick="checkAdvAnswer(this, true)">C) Spec Clarity Score</li>
+                    <li onclick="checkAdvAnswer(this, false)">D) First-Time Quality</li>
+                </ul>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-question">Q8: For an iOS developer learning web+backend, which stack is recommended in the guide?</div>
+                <ul class="quiz-options">
+                    <li onclick="checkAdvAnswer(this, false)">A) Django + jQuery</li>
+                    <li onclick="checkAdvAnswer(this, false)">B) PHP + MySQL</li>
+                    <li onclick="checkAdvAnswer(this, true)">C) Next.js + Supabase (similar patterns to SwiftUI + Firebase)</li>
+                    <li onclick="checkAdvAnswer(this, false)">D) Ruby on Rails</li>
+                </ul>
+            </div>
+
+            <div class="card" id="advQuizResults" style="display: none;">
+                <h2>🏆 Advanced Quiz Complete!</h2>
+                <p id="advScoreText"></p>
+                <div class="tip-box">
+                    <strong>🎯 Congratulations:</strong> You've mastered both basic and advanced Spec-Driven Development concepts. You're ready to lead your team with confidence!
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="bottom-nav">
+            <button class="btn btn-secondary" id="prevBtn" onclick="navigateSection(-1)" disabled>← Previous</button>
+            <button class="btn" id="nextBtn" onclick="navigateSection(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let currentSection = 0;
+        const sections = ['overview', 'concepts', 'setup', 'workflow', 'commands', 'quiz', 'deepdive', 'advquiz'];
+        let completedPhases = [false, false, false, false, false, false, false, false, false, false, false, false];
+        let quizScore = 0;
+        let quizTotal = 5;
+        let quizCompleted = false;
+
+        // Initialize
+        updateProgress();
+        updateNavButtons();
+
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const sectionName = this.getAttribute('data-section');
+                currentSection = sections.indexOf(sectionName);
+                showSection(currentSection);
+            });
+        });
+
+        function showSection(index) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            
+            // Show current section
+            document.getElementById(sections[index]).classList.add('active');
+            document.querySelectorAll('.nav-tab')[index].classList.add('active');
+            
+            updateProgress();
+            updateNavButtons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateSection(direction) {
+            currentSection += direction;
+            if (currentSection >= 0 && currentSection < sections.length) {
+                showSection(currentSection);
+            }
+        }
+
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentSection === 0;
+            document.getElementById('nextBtn').disabled = currentSection === sections.length - 1;
+        }
+
+        function updateProgress() {
+            const progress = ((currentSection + 1) / sections.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Toggle content
+        function toggleContent(id) {
+            const content = document.getElementById(id);
+            const box = content.previousElementSibling;
+            content.classList.toggle('show');
+            box.classList.toggle('expanded');
+        }
+
+        // Copy command
+        function copyCommand(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = '✅ Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Toggle checklist
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+        }
+
+        // Complete phase
+        function completePhase(element, index) {
+            element.classList.toggle('completed');
+            completedPhases[index] = !completedPhases[index];
+        }
+
+        // Quiz functionality
+        function checkAnswer(element, isCorrect) {
+            const options = element.parentElement.children;
+            
+            // Disable all options in this question
+            Array.from(options).forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                quizScore++;
+            } else {
+                element.classList.add('wrong');
+                // Show correct answer
+                Array.from(options).forEach(opt => {
+                    if (opt !== element && !opt.classList.contains('correct')) {
+                        // Find the correct answer (check if onclick contains 'true')
+                        if (opt.getAttribute('onclick').includes('true')) {
+                            opt.classList.add('correct');
+                        }
+                    }
+                });
+            }
+            
+            // Check if all questions answered
+            const allQuestions = document.querySelectorAll('.quiz-options');
+            let answeredCount = 0;
+            allQuestions.forEach(q => {
+                if (Array.from(q.children).some(opt => 
+                    opt.classList.contains('correct') || opt.classList.contains('wrong'))) {
+                    answeredCount++;
+                }
+            });
+            
+            if (answeredCount === quizTotal && !quizCompleted) {
+                quizCompleted = true;
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            const resultsDiv = document.getElementById('quizResults');
+            const scoreText = document.getElementById('scoreText');
+            const percentage = (quizScore / quizTotal) * 100;
+            
+            let message = '';
+            if (percentage === 100) {
+                message = `🌟 Perfect Score! ${quizScore}/${quizTotal} - You've mastered Spec Kit concepts!`;
+            } else if (percentage >= 80) {
+                message = `🎉 Great Job! ${quizScore}/${quizTotal} - You have a solid understanding of Spec Kit!`;
+            } else if (percentage >= 60) {
+                message = `👍 Good effort! ${quizScore}/${quizTotal} - Review the sections you missed and try again.`;
+            } else {
+                message = `📚 Keep learning! ${quizScore}/${quizTotal} - Review the guide and come back to test your knowledge.`;
+            }
+            
+            scoreText.textContent = message;
+            resultsDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Advanced quiz functionality
+        function checkAdvAnswer(element, isCorrect) {
+            const options = element.parentElement.children;
+            
+            // Disable all options in this question
+            Array.from(options).forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                advQuizScore++;
+            } else {
+                element.classList.add('wrong');
+                // Show correct answer
+                Array.from(options).forEach(opt => {
+                    if (opt !== element && !opt.classList.contains('correct')) {
+                        if (opt.getAttribute('onclick').includes('true')) {
+                            opt.classList.add('correct');
+                        }
+                    }
+                });
+            }
+            
+            // Check if all questions answered
+            const allQuestions = document.querySelectorAll('#advquiz .quiz-options');
+            let answeredCount = 0;
+            allQuestions.forEach(q => {
+                if (Array.from(q.children).some(opt => 
+                    opt.classList.contains('correct') || opt.classList.contains('wrong'))) {
+                    answeredCount++;
+                }
+            });
+            
+            if (answeredCount === advQuizTotal && !advQuizCompleted) {
+                advQuizCompleted = true;
+                showAdvQuizResults();
+            }
+        }
+
+        function showAdvQuizResults() {
+            const resultsDiv = document.getElementById('advQuizResults');
+            const scoreText = document.getElementById('advScoreText');
+            const percentage = (advQuizScore / advQuizTotal) * 100;
+            
+            let message = '';
+            if (percentage === 100) {
+                message = `🌟 Perfect Mastery! ${advQuizScore}/${advQuizTotal} - You're a Spec-Driven Development expert!`;
+            } else if (percentage >= 87.5) {
+                message = `💎 Excellent! ${advQuizScore}/${advQuizTotal} - You have deep understanding of advanced SDD concepts!`;
+            } else if (percentage >= 75) {
+                message = `⚡ Great Work! ${advQuizScore}/${advQuizTotal} - You're well on your way to SDD mastery!`;
+            } else if (percentage >= 62.5) {
+                message = `👍 Good Progress! ${advQuizScore}/${advQuizTotal} - Review the Level 2 Deep Dive sections you missed.`;
+            } else {
+                message = `📚 Keep Learning! ${advQuizScore}/${advQuizTotal} - Revisit the Level 2 Deep Dive content for better understanding.`;
+            }
+            
+            scoreText.textContent = message;
+            resultsDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Theme toggle functionality
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.querySelector('.theme-icon');
+            const currentTheme = body.getAttribute('data-theme');
+
+            if (currentTheme === 'light') {
+                body.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.querySelector('.theme-icon');
+
+            if (savedTheme === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '☀️';
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft' && currentSection > 0) {
+                navigateSection(-1);
+            } else if (e.key === 'ArrowRight' && currentSection < sections.length - 1) {
+                navigateSection(1);
+            }
+        });
+    </script>
+</body>
+</html>
+

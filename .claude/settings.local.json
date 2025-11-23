@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open /Users/camusmic/Documents/Talkbox/POC/speckit-tutorial/index.html)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
