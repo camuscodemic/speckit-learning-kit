@@ -6,13 +6,13 @@
     <title>Spec Kit Interactive Learning Guide</title>
     <style>
         :root {
-            --color-bg: #0d1117;
-            --color-surface: #161b22;
-            --color-border: #30363d;
+            --color-bg: #0a1628;
+            --color-surface: #1a2332;
+            --color-border: #2d3748;
             --color-text: #c9d1d9;
             --color-text-muted: #8b949e;
-            --color-primary: #58a6ff;
-            --color-success: #3fb950;
+            --color-primary: #00d4aa;
+            --color-success: #10b981;
             --color-warning: #d29922;
             --color-purple: #bc8cff;
             --color-pink: #f778ba;
@@ -24,8 +24,8 @@
             --color-border: #d0d7de;
             --color-text: #24292f;
             --color-text-muted: #57606a;
-            --color-primary: #0969da;
-            --color-success: #1a7f37;
+            --color-primary: #00a889;
+            --color-success: #059669;
             --color-warning: #9a6700;
             --color-purple: #8250df;
             --color-pink: #bf3989;
@@ -45,11 +45,26 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #1f6feb 0%, #58a6ff 100%);
+            background: linear-gradient(135deg, #0f2647 0%, #1a4d5e 50%, #0a3d4a 100%);
             padding: 3rem 2rem;
             text-align: center;
-            box-shadow: 0 4px 20px rgba(88, 166, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 212, 170, 0.3);
             position: relative;
+        }
+
+        .header-logo {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .header-logo-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
         }
 
         .theme-toggle {
@@ -163,9 +178,11 @@
         }
 
         .nav-tab.active {
-            background: var(--color-primary);
-            border-color: var(--color-primary);
-            color: #fff;
+            background: #00d4ff;
+            border-color: #00d4ff;
+            color: #0a1628;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
         }
 
         .nav-tab.level-2 {
@@ -222,7 +239,7 @@
 
         .card:hover {
             border-color: var(--color-primary);
-            box-shadow: 0 8px 24px rgba(88, 166, 255, 0.15);
+            box-shadow: 0 8px 24px rgba(0, 212, 170, 0.2);
         }
 
         .card h2 {
@@ -238,8 +255,8 @@
         }
 
         .interactive-box {
-            background: rgba(88, 166, 255, 0.1);
-            border: 2px solid var(--color-primary);
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--color-success);
             border-radius: 8px;
             padding: 1.5rem;
             margin: 1.5rem 0;
@@ -248,12 +265,12 @@
         }
 
         .interactive-box:hover {
-            background: rgba(88, 166, 255, 0.2);
+            background: rgba(16, 185, 129, 0.2);
             transform: scale(1.02);
         }
 
         .interactive-box.expanded {
-            background: rgba(88, 166, 255, 0.15);
+            background: rgba(16, 185, 129, 0.15);
         }
 
         .hidden-content {
@@ -290,15 +307,17 @@
             background: var(--color-primary);
             border: none;
             border-radius: 4px;
-            color: #fff;
+            color: #0a1628;
             cursor: pointer;
             font-size: 0.85rem;
-            opacity: 0.8;
-            transition: opacity 0.3s ease;
+            opacity: 0.9;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
 
         .copy-btn:hover {
             opacity: 1;
+            background: #00ffcc;
         }
 
         .copy-btn.copied {
@@ -321,13 +340,13 @@
         }
 
         th {
-            background: rgba(88, 166, 255, 0.1);
+            background: rgba(0, 212, 170, 0.1);
             color: var(--color-primary);
             font-weight: 600;
         }
 
         tr:hover {
-            background: rgba(88, 166, 255, 0.05);
+            background: rgba(0, 212, 170, 0.05);
         }
 
         .checklist {
@@ -377,7 +396,7 @@
         .phase-step:hover {
             border-color: var(--color-primary);
             transform: translateY(-5px);
-            box-shadow: 0 5px 20px rgba(88, 166, 255, 0.3);
+            box-shadow: 0 5px 20px rgba(0, 212, 170, 0.3);
         }
 
         .phase-step.completed {
@@ -472,7 +491,7 @@
         .btn {
             padding: 1rem 2rem;
             background: var(--color-primary);
-            color: #fff;
+            color: #0a1628;
             border: none;
             border-radius: 8px;
             cursor: pointer;
@@ -482,9 +501,9 @@
         }
 
         .btn:hover {
-            background: #1f6feb;
+            background: #00ffcc;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(88, 166, 255, 0.4);
+            box-shadow: 0 5px 15px rgba(0, 212, 170, 0.4);
         }
 
         .btn:disabled {
@@ -531,7 +550,7 @@
         }
 
         .highlight {
-            background: rgba(88, 166, 255, 0.2);
+            background: rgba(0, 212, 170, 0.2);
             padding: 0.2rem 0.5rem;
             border-radius: 4px;
         }
@@ -576,7 +595,11 @@
     </div>
 
     <div class="header">
-        <h1>🌱 Spec Kit Learning Guide</h1>
+        <div class="header-logo">
+            <span>🌿</span>
+            <span class="header-logo-text">Spec Kit</span>
+        </div>
+        <h1>Spec Kit Learning Guide</h1>
         <p>Build high-quality software faster with Spec-Driven Development</p>
         <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
             <span class="theme-icon">🌙</span>
